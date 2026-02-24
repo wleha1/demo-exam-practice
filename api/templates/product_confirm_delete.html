@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block title %}Удаление товара{% endblock %}
+
+{% block content %}
+<h1>Удалить товар?</h1>
+
+<p style="margin: 20px 0;">
+    Вы уверены что хотите удалить товар <strong>"{{ product.name }}"</strong> ({{ product.article }})?
+</p>
+
+{% if error %}
+    <p class="error">{{ error }}</p>
+    <a href="{% url 'product_list' %}" class="btn">Вернуться к товарам</a>
+{% else %}
+<form method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">Да, удалить</button>
+    <a href="{% url 'product_list' %}" style="margin-left: 10px;">Отмена</a>
+</form>
+{% endif %}
+{% endblock %}

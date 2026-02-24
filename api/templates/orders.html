@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block title %}Заказы{% endblock %}
+
+{% block content %}
+<h1>Заказы</h1>
+
+{% if user.groups.all.0.name == 'Администратор' %}
+    <p style="margin-bottom: 20px;">
+        <a href="{% url 'order_create' %}" class="btn">+ Добавить заказ</a>
+    </p>
+{% endif %}
+
+<table>
+    <thead>
+        <tr>
+            <th>Номер</th>
+            <th>Товары</th>
+            <th>Итого</th>
+            <th>Дата заказа</th>
+            <th>Дата доставки</th>
+            <th>Пункт выдачи</th>
+            <th>Клиент</th>
+            <th>Код получения</th>
+            <th>Статус</th>
+            {% if user.groups.all.0.name == 'Администратор' %}
+                <th>Действия</th>
+            {% endif %}
+        </tr>
+    </thead>
+    <tbody>
+        {% for order in orders %}
+            <tr>
+                <td>{{ order.number }}</td>
+                <td>
+                    {% for item in order.items.all %}
+                        {{ item.product.name }} × {{ item.quantity }}<br>
+                    {% empty %}
+                        —
+                    {% endfor %}
+                </td>
+                <td>{{ order.total_price }} руб.</td>
+                <td>{{ order.order_date }}</td>
+                <td>{{ order.delivery_date }}</td>
+                <td>{{ order.pickup_point }}</td>
+                <td>{{ order.client.username }}</td>
+                <td>{{ order.code }}</td>
+                <td>{{ order.get_status_display }}</td>
+                {% if user.groups.all.0.name == 'Администратор' %}
+                    <td>
+                        <a href="{% url 'order_edit' order.pk %}">Редактировать</a>
+                        <a href="{% url 'order_delete' order.pk %}">Удалить</a>
+                    </td>
+                {% endif %}
+            </tr>
+        {% empty %}
+            <tr>
+                <td colspan="10">Заказов нет</td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

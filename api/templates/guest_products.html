@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Каталог{% endblock %}
+
+{% block content %}
+<h1>Каталог товаров</h1>
+
+<p style="margin-bottom: 20px;">
+    <a href="{% url 'login' %}" class="btn">Войти в систему</a>
+</p>
+
+<div class="products-grid">
+    {% for product in products %}
+        <div class="product-card {% if product.discount > 15 %}high-discount{% endif %}">
+            {% if product.image %}
+                <img src="{{ product.image.url }}" alt="{{ product.name }}">
+            {% else %}
+                <img src="{% static 'api/no_photo.png' %}" alt="Нет фото" style="width:100%;height:180px;object-fit:contain;background:#eee;">
+            {% endif %}
+
+            <h3>{{ product.name }}</h3>
+            <p><strong>Цена:</strong> {{ product.price }} руб.</p>
+
+            {% if product.discount > 0 %}
+                <p><strong>Скидка:</strong> {{ product.discount }}%</p>
+            {% endif %}
+        </div>
+    {% empty %}
+        <p>Товаров нет</p>
+    {% endfor %}
+</div>
+{% endblock %}
